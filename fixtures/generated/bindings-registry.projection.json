@@ -1,0 +1,78 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:3d2485b98450be97ff77b099c9b09092bb81691ce0f03b1d83f8c9fee6cef356",
+      "effects": [
+        "read"
+      ],
+      "id": "demo://local/cwd/query/show",
+      "kind": "query",
+      "name": "demo://local/cwd/query/show",
+      "source_id": "TEST_BINDINGS",
+      "source_kind": "uri-function",
+      "source_path": "fixtures/registry.json",
+      "tags": [
+        "source:multiplatform-bindings"
+      ],
+      "uri": "demo://local/cwd/query/show"
+    },
+    {
+      "content_sha256": "sha256:3d2485b98450be97ff77b099c9b09092bb81691ce0f03b1d83f8c9fee6cef356",
+      "effects": [
+        "read"
+      ],
+      "id": "demo://local/echo/query/text",
+      "kind": "query",
+      "name": "demo://local/echo/query/text",
+      "source_id": "TEST_BINDINGS",
+      "source_kind": "uri-function",
+      "source_path": "fixtures/registry.json",
+      "tags": [
+        "source:multiplatform-bindings"
+      ],
+      "uri": "demo://local/echo/query/text"
+    },
+    {
+      "content_sha256": "sha256:3d2485b98450be97ff77b099c9b09092bb81691ce0f03b1d83f8c9fee6cef356",
+      "effects": [
+        "read"
+      ],
+      "id": "demo://local/fail/command/boom",
+      "kind": "command",
+      "name": "demo://local/fail/command/boom",
+      "source_id": "TEST_BINDINGS",
+      "source_kind": "uri-function",
+      "source_path": "fixtures/registry.json",
+      "tags": [
+        "source:multiplatform-bindings"
+      ],
+      "uri": "demo://local/fail/command/boom"
+    },
+    {
+      "content_sha256": "sha256:3d2485b98450be97ff77b099c9b09092bb81691ce0f03b1d83f8c9fee6cef356",
+      "effects": [
+        "read"
+      ],
+      "id": "demo://local/path/query/roundtrip",
+      "kind": "query",
+      "name": "demo://local/path/query/roundtrip",
+      "source_id": "TEST_BINDINGS",
+      "source_kind": "uri-function",
+      "source_path": "fixtures/registry.json",
+      "tags": [
+        "source:multiplatform-bindings"
+      ],
+      "uri": "demo://local/path/query/roundtrip"
+    }
+  ],
+  "entry_count": 4,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "TEST_BINDINGS_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "fixtures/bindings.registry.policy",
+  "spec_sha256": "sha256:426aaac4dda7dafcb558ea96eb9cd75df05913d2e4cd20369ecd56f5e2ce8ca1",
+  "target_schema": "wellmanifest.mcp/registry/v1",
+  "ttl": null
+}
