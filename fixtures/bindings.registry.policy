@@ -1,0 +1,37 @@
+DOCUMENT URIRUN_MULTIPLATFORM_BINDINGS_REGISTRY
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 compilation for if-uri/urirun-multiplatform-test fixture bindings"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE TEST_BINDINGS
+  KIND = "uri-function"
+  ADAPTER = "json-entries@v1"
+  COLLECTION_KEY = "bindings"
+  ROOTS = ["fixtures/registry.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION TEST_BINDINGS_V1
+  SCHEMA = "wellmanifest.mcp/registry/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "fixtures/generated/bindings-registry.projection.json"
+  ALSO_EMIT = ["toon@1"]
+  HASHES = ["artifactSha256", "semanticSha256"]
+  SORT_BY = ["uri"]
+END
+
+RULE MULTI-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE TARGET = TEST_BINDINGS_V1
+DO RECORD REASON = "SECRET_OR_SYMLINK_FORBIDDEN"
+
+RULE MULTI-INC-001 TYPE REQUIRED
+WHEN ENTRY.HAS_SECRET_LITERAL = FALSE AND ENTRY.IS_SYMLINK = FALSE AND ENTRY.URI != ""
+DO INCLUDE TARGET = TEST_BINDINGS_V1 TAG = "source:multiplatform-bindings"
+
+ASSERT UNIQUE(TEST_BINDINGS_V1, "uri")
+ASSERT COUNT(TEST_BINDINGS_V1) >= 1
+ASSERT ALL_HAVE(TEST_BINDINGS_V1, ["source_id", "content_sha256", "uri"])

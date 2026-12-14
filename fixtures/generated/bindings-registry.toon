@@ -1,0 +1,6 @@
+# wellmanifest.registry/toon@1 projection=TEST_BINDINGS_V1 schema=wellmanifest.mcp/registry/v1
+entries[4]{id,uri,source_kind,effects}:
+  demo://local/cwd/query/show,demo://local/cwd/query/show,uri-function,read
+  demo://local/echo/query/text,demo://local/echo/query/text,uri-function,read
+  demo://local/fail/command/boom,demo://local/fail/command/boom,uri-function,read
+  demo://local/path/query/roundtrip,demo://local/path/query/roundtrip,uri-function,read
