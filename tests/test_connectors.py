@@ -7,6 +7,40 @@ import pytest
 from tests.conftest import run_cmd, xfail_if_mesh_unavailable
 
 
+CATALOG_UNREACHABLE_MARKERS = (
+    "urlerror",
+    "urlopen error",
+    "connection refused",
+    "temporary failure",
+    "name or service not known",
+    "nodename nor servname provided",
+    "offline",
+    "timed out",
+)
+
+
+def _is_catalog_unreachable(output: str) -> bool:
+    """Return True when connector install output reports an unreachable catalog."""
+    normalized = output.lower()
+    return "catalog" in normalized and any(
+        marker in normalized for marker in CATALOG_UNREACHABLE_MARKERS
+    )
+
+
+@pytest.mark.stable
+@pytest.mark.parametrize(
+    ("sample", "expected"),
+    [
+        ("catalog request failed: <urlopen error [errno 111] connection refused>\n", True),
+        ("catalog error: temporary failure in name resolution", True),
+        ("catalog offline", True),
+        ("unknown connector: foo", False),
+    ],
+)
+def test_catalog_unreachable_detection(sample: str, expected: bool):
+    assert _is_catalog_unreachable(sample) is expected
+
+
 @pytest.mark.stable
 def test_connectors_show_planfile(cli):
     cp = run_cmd([cli, "connectors", "show", "planfile", "--json"], timeout=90, check=False)
@@ -40,7 +74,7 @@ def test_connectors_doctor_can_load_installed_bindings(cli):
 def test_connectors_install_dry_run_is_safe(cli, connector_id):
     cp = run_cmd([cli, "connectors", "install", connector_id, "--json"], check=False, timeout=90)
     text = (cp.stdout + cp.stderr).lower()
-    if "catalog" in text and ("urlerror" in text or "offline" in text or "temporary failure" in text):
+    if _is_catalog_unreachable(text):
         pytest.xfail("Connector catalog is not reachable from this runner.")
     assert cp.returncode in (0, 1)
     assert connector_id in text or "unknown" in text or "skipped" in text or "pip" in text
